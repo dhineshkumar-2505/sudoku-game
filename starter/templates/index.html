@@ -2,16 +2,73 @@
 <html>
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sudoku Game</title>
   <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
-  <h1>Sudoku Game</h1>
-  <div id="sudoku-board"></div>
-  <div class="controls">
-    <button id="new-game">New Game</button>
-    <button id="check-solution">Check Solution</button>
-    <span id="message"></span>
+  <div class="app-shell">
+    <header class="app-header">
+      <h1>Sudoku</h1>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode">☀️</button>
+    </header>
+
+    <main>
+      <section class="game-layout" aria-label="Sudoku game">
+        <div class="controls controls-left">
+          <div class="field-group">
+            <label for="difficulty">Difficulty:</label>
+            <select id="difficulty">
+              <option value="easy">Easy</option>
+              <option value="medium" selected>Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </div>
+          <button id="new-game" type="button">New Game</button>
+        </div>
+
+        <div class="board-panel">
+          <div id="sudoku-board"></div>
+        </div>
+
+        <div class="controls controls-right">
+          <button id="check-solution" type="button">Check</button>
+          <button id="hint-button" class="hint-action" type="button">Hint</button>
+        </div>
+      </section>
+
+      <div class="game-status">
+        <span id="timer">Time: 00:00</span>
+        <span id="hint-count">Hints used: 0</span>
+        <span id="message"></span>
+      </div>
+
+      <div id="score-entry" class="score-entry hidden">
+        <label for="player-name">Player Name:</label>
+        <input id="player-name" type="text" maxlength="24" placeholder="Enter your name">
+        <button id="save-score" type="button">Save Score</button>
+        <span id="score-entry-message"></span>
+      </div>
+
+      <div id="scoreboard" class="scoreboard">
+        <h2>Top 10 Fastest Times</h2>
+        <span class="sr-only">Top 10 Scores</span>
+        <div class="score-table-wrap">
+          <table class="score-table">
+            <thead>
+              <tr>
+                <th scope="col">Rank</th>
+                <th scope="col">Name</th>
+                <th scope="col">Time</th>
+                <th scope="col">Level</th>
+                <th scope="col">Hints</th>
+              </tr>
+            </thead>
+            <tbody id="score-list"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
   </div>
   <script src="/static/main.js"></script>
 </body>

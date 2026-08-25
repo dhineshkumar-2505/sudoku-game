@@ -4,3 +4,7 @@ Thumbs.db
 
 # Ignore Python virtual environment
 .venv/
+
+# Ignore generated Python/test caches
+__pycache__/
+.pytest_cache/
