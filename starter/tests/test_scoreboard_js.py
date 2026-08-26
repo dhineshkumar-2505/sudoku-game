@@ -20,11 +20,17 @@ def run_scoreboard_js(assertions):
 
         const code = fs.readFileSync({json.dumps(str(script_path))}, 'utf8');
         const bodyClasses = new Set();
+        const themeThumb = {{
+          innerText: '',
+        }};
         const themeToggle = {{
           attributes: {{}},
           innerText: '',
           setAttribute(name, value) {{
             this.attributes[name] = String(value);
+          }},
+          querySelector(selector) {{
+            return selector === '.theme-toggle-thumb' ? themeThumb : null;
           }},
         }};
         const sandbox = {{
@@ -46,6 +52,7 @@ def run_scoreboard_js(assertions):
               }},
             }},
             themeToggle,
+            themeThumb,
             getElementById(id) {{
               return id === 'theme-toggle' ? themeToggle : null;
             }},
@@ -226,14 +233,14 @@ def test_apply_theme_updates_icon_and_accessible_labels():
         """
         api.applyTheme('light');
         assert.strictEqual(sandbox.document.body.classList.contains('theme-dark'), false);
-        assert.strictEqual(sandbox.document.themeToggle.innerText, '☀️');
+        assert.strictEqual(sandbox.document.themeThumb.innerText, '☀️');
         assert.strictEqual(sandbox.document.themeToggle.attributes['aria-pressed'], 'false');
         assert.strictEqual(sandbox.document.themeToggle.attributes['aria-label'], 'Switch to dark mode');
         assert.strictEqual(sandbox.document.themeToggle.attributes.title, 'Switch to dark mode');
 
         api.applyTheme('dark');
         assert.strictEqual(sandbox.document.body.classList.contains('theme-dark'), true);
-        assert.strictEqual(sandbox.document.themeToggle.innerText, '🌙');
+        assert.strictEqual(sandbox.document.themeThumb.innerText, '🌙');
         assert.strictEqual(sandbox.document.themeToggle.attributes['aria-pressed'], 'true');
         assert.strictEqual(sandbox.document.themeToggle.attributes['aria-label'], 'Switch to light mode');
         assert.strictEqual(sandbox.document.themeToggle.attributes.title, 'Switch to light mode');

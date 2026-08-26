@@ -149,10 +149,13 @@ function applyTheme(theme) {
   if (toggle) {
     const isDark = normalizedTheme === 'dark';
     const label = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+    const thumb = toggle.querySelector('.theme-toggle-thumb');
     toggle.setAttribute('aria-pressed', String(isDark));
     toggle.setAttribute('aria-label', label);
     toggle.setAttribute('title', label);
-    toggle.innerText = isDark ? '🌙' : '☀️';
+    if (thumb) {
+      thumb.innerText = isDark ? '🌙' : '☀️';
+    }
   }
 }
 

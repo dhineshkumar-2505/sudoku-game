@@ -8,6 +8,8 @@ def test_index_contains_theme_toggle_game_layout_and_score_table():
     assert 'id="theme-toggle"' in content
     assert 'aria-label="Switch to dark mode"' in content
     assert 'title="Switch to dark mode"' in content
+    assert 'class="theme-toggle-track"' in content
+    assert 'class="theme-toggle-thumb"' in content
     assert "☀️" in content
     assert 'class="game-layout"' in content
     assert 'class="controls controls-left"' in content
@@ -26,7 +28,12 @@ def test_styles_define_dark_mode_responsive_layout_and_block_tones():
 
     assert "body.theme-dark" in content
     assert ".theme-toggle" in content
-    assert "position: fixed" in content
+    assert ".theme-toggle-track" in content
+    assert ".theme-toggle-thumb" in content
+    assert "body.theme-dark .theme-toggle-thumb" in content
+    assert "transform: translateX(28px)" in content
+    assert ".theme-toggle:focus-visible" in content
+    assert "@media (prefers-reduced-motion: reduce)" in content
     assert ".game-layout" in content
     assert "grid-template-columns" in content
     assert ".controls-left" in content
